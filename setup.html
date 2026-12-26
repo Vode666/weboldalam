@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setup Builder · Vode</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖥️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#a970ff;--pk:#ff5fae;--cy:#22d3ee;--gr:#5dffa0;--mu:#a89dcc;--ln:#ffffff17}
+body{color:#f1ecff;font-family:'Roboto Condensed',Arial,sans-serif;min-height:100vh;padding:14px;background:radial-gradient(900px 500px at 15% -10%,#3b1a7855,transparent),radial-gradient(800px 500px at 100% 110%,#0b5a7044,transparent),#090613}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--ln) 1px,transparent 1px) 0 0/100% 34px,linear-gradient(90deg,var(--ln) 1px,transparent 1px) 0 0/34px 100%;opacity:.35;-webkit-mask:linear-gradient(#000,transparent 75%);mask:linear-gradient(#000,transparent 75%)}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1140px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+h1{font:700 26px 'Chakra Petch',sans-serif;letter-spacing:.08em;background:linear-gradient(90deg,#fff,var(--p),var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}
+header a{color:var(--mu);text-decoration:none;font-weight:700;border:1px solid var(--ln);border-radius:99px;padding:7px 14px;white-space:nowrap}
+header a:hover{color:#fff;border-color:var(--p)}
+main{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}.left{position:sticky;top:14px}}
+.card{background:linear-gradient(180deg,#ffffff0d,#ffffff05);border:1px solid var(--ln);border-radius:20px;box-shadow:0 20px 50px -30px #000}
+.stats{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.stat{padding:10px 14px;min-width:0}
+.stat>span{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat b{display:block;font:700 22px 'Chakra Petch',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat.big b{font-size:30px;color:var(--gr);text-shadow:0 0 22px #5dffa055}
+#room{display:block;width:100%;position:relative;overflow:hidden;padding:0;touch-action:manipulation;user-select:none;background:#171031;border-color:#a970ff55}
+#room svg.sc{display:block;width:100%;height:auto;transition:transform .08s}
+#room:active svg.sc{transform:scale(.988)}
+.pop{position:absolute;pointer-events:none;font:700 22px 'Chakra Petch',sans-serif;color:var(--gr);text-shadow:0 2px 8px #000;animation:up .9s ease-out forwards;white-space:nowrap}
+@keyframes up{to{transform:translateY(-60px);opacity:0}}
+.ring{position:absolute;width:14px;height:14px;margin:-7px;border:2px solid var(--cy);border-radius:50%;pointer-events:none;animation:ring .5s ease-out forwards}
+@keyframes ring{to{transform:scale(5);opacity:0}}
+#bot{position:absolute;right:12px;top:12px;font:700 13px 'Chakra Petch',sans-serif;padding:5px 10px;border-radius:99px;background:#0008;border:1px solid var(--cy);color:var(--cy)}
+.level{padding:12px 16px;margin-top:10px}
+.level div{display:flex;justify-content:space-between;gap:10px;font-weight:700}.level div span:last-child{color:var(--mu)}
+.bar{height:9px;border-radius:9px;background:#ffffff12;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--p),var(--pk));transition:width .4s}
+.hint{text-align:center;color:var(--mu);font-size:15px;margin-top:8px}
+.panel{padding:12px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#0006;border-radius:14px;padding:4px;margin-bottom:10px}
+.tabs button{position:relative;border:0;background:none;border-radius:11px;padding:9px 4px;font-weight:700;color:var(--mu)}
+.tabs button[aria-selected=true]{background:linear-gradient(135deg,#8b3dff,#d9459b);color:#fff}
+.tabs button.dot::after{content:"";position:absolute;top:5px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr)}
+.list{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:10px 12px 10px 10px;border-radius:15px;border:1px solid var(--ln);background:linear-gradient(90deg,#a970ff26 var(--f,0%),#ffffff08 var(--f,0%));transition:transform .12s,border-color .2s}
+.item:not(:disabled):hover{transform:translateY(-2px)}
+.item:not(:disabled){border-color:var(--p);box-shadow:0 0 20px -8px var(--p)}
+.item:disabled{cursor:default}
+.ico{width:54px;height:48px;border-radius:12px;background:#0007;display:grid;place-items:center;font-size:26px;overflow:hidden}
+.ico svg{width:46px;height:42px}
+.nm{font-weight:700;font-size:17px}.ds{font-size:14px;color:var(--mu)}
+.pr{font:700 15px 'Chakra Petch',sans-serif;white-space:nowrap}
+.item:disabled:not(.own) .pr,.item:disabled:not(.own) .ico{opacity:.55}
+.item.own{border-color:#5dffa03d;background:#5dffa00d;box-shadow:none}.item.own .pr{color:var(--gr)}
+.sw{margin-top:8px;width:100%;border:1px solid var(--gr);background:#5dffa014;border-radius:13px;padding:11px;font-weight:700}
+.sw[aria-pressed=false]{border-color:var(--ln);background:#ffffff08;color:var(--mu)}
+#reset{display:block;margin:12px auto 0;background:none;border:0;color:#7d749f;text-decoration:underline;font-size:14px}
+@media(max-width:520px){.stats{grid-template-columns:1fr 1fr}.stat.big{grid-column:1/-1;text-align:center}h1{font-size:21px}}
+#toast{position:fixed;left:50%;bottom:18px;z-index:9;transform:translate(-50%,120px);opacity:0;transition:.35s;background:#1b1236;border:1px solid var(--p);border-radius:99px;padding:11px 20px;font-weight:700;box-shadow:0 14px 40px -10px #000;pointer-events:none;width:max-content;max-width:92vw;text-align:center}
+#toast.on{transform:translate(-50%,0);opacity:1}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.sc g[id^=s-]:not([hidden]){animation:drop .45s cubic-bezier(.2,1.5,.5,1)}
+@keyframes drop{from{opacity:0;translate:0 -18px}}
+.rgb{animation:hue 7s linear infinite!important}@keyframes hue{to{filter:hue-rotate(360deg)}}
+.tw{animation:tw 2.4s ease-in-out infinite alternate}@keyframes tw{to{opacity:.2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="wrap">
+<header><h1>SETUP BUILDER</h1><a href="/">← vode.world</a></header>
+<main>
+<div class="left">
+<div class="stats">
+<div class="card stat big"><span data-t="bank"></span><b><span id="money">0</span> €</b></div>
+<div class="card stat"><span data-t="perClick"></span><b><span id="pc">1</span> €</b></div>
+<div class="card stat"><span data-t="perSec"></span><b><span id="ps">0</span> €</b></div>
+</div>
+<button type="button" id="room" class="card">
+<svg class="sc" viewBox="0 0 400 290" aria-hidden="true">
+<defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241845"/><stop offset="1" stop-color="#191132"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5c3e"/><stop offset="1" stop-color="#a9744f"/></linearGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#4f46e5"/><stop offset="1" stop-color="#d9459b"/></linearGradient></defs>
+<rect width="400" height="216" fill="url(#wall)"/><rect y="216" width="400" height="74" fill="#110b22"/><path d="M0 216h400" stroke="#ffffff1c"/>
+<path d="M40 290L110 216M160 290L180 216M240 290L220 216M360 290L290 216" stroke="#ffffff0a"/>
+<!-- ablak -->
+<g><rect x="26" y="26" width="84" height="66" rx="4" fill="#0a1030" stroke="#4b3b7d" stroke-width="4"/><circle cx="90" cy="45" r="8" fill="#fdf6c9"/><path d="M28 90V68h14v10h10V60h16v20h12V70h14v8h14v12z" fill="#050818"/><path d="M33 73h3M56 66h3M61 72h3M97 82h3M84 76h3" stroke="#fbbf24" stroke-width="3" class="tw"/><path d="M68 26v66M26 59h84" stroke="#4b3b7d" stroke-width="2"/></g>
+<!-- poszter -->
+<g><rect x="304" y="32" width="56" height="70" rx="3" fill="#0d0820" stroke="#4b3b7d" stroke-width="3"/><circle cx="332" cy="60" r="14" fill="none" stroke="#ff5fae" stroke-width="2"/><path d="M332 40v12M332 68v12M312 60h12M340 60h12" stroke="#ff5fae" stroke-width="2"/><text x="332" y="94" text-anchor="middle" font-size="9" font-weight="700" fill="#cbbff0" font-family="Arial">AIM</text></g>
+<g id="s-leds" hidden><g class="rgb"><path d="M8 212V8h384v204" fill="none" stroke="#c23cff" stroke-width="4" style="filter:drop-shadow(0 0 7px #c23cff)"/><path d="M40 217h320" stroke="#22d3ee" stroke-width="4" style="filter:drop-shadow(0 0 9px #22d3ee)"/></g></g>
+<g id="s-neon" hidden><text x="207" y="66" text-anchor="middle" font-family="'Chakra Petch',Arial" font-weight="700" font-size="40" letter-spacing="12" fill="#fff" style="filter:drop-shadow(0 0 5px #ff5fae) drop-shadow(0 0 16px #ff5fae)">VODE</text></g>
+<!-- asztal: lap y=172..208, minden targy ezen all -->
+<path d="M50 216h8v52h-8zM342 216h8v52h-8z" fill="#3c2719"/><path d="M34 214h7v66h-7zM359 214h7v66h-7z" fill="#5a3b27"/>
+<path d="M46 172H354L380 208H20Z" fill="url(#wood)"/><path d="M20 208h360v9H20z" fill="#5f3f2a"/><path d="M46 172H354" stroke="#c89468" stroke-width="1.5"/>
+<g id="s-laptop" transform="translate(0,-9)"><ellipse cx="200" cy="196" rx="52" ry="5" fill="#0004"/><rect x="164" y="140" width="72" height="48" rx="4" fill="#5b566e"/><rect x="169" y="145" width="62" height="38" fill="#30507a"/><path d="M175 154h26M175 161h40M175 168h20" stroke="#9cc2ff" stroke-width="2" opacity=".6"/><path d="M164 188h72l8 9h-88z" fill="#8a849f"/></g>
+<g id="s-mon1" hidden><ellipse cx="197" cy="188" rx="30" ry="6" fill="#23232e"/><rect x="192" y="164" width="10" height="23" fill="#2e2e3c"/><rect x="141" y="101" width="112" height="70" rx="4" fill="#07070b"/><rect x="145" y="105" width="104" height="60" fill="url(#scr)"/><path d="M145 165l30-30 22 18 22-28 30 40z" fill="#0b0b28" opacity=".55"/></g>
+<g id="s-mon2" hidden><ellipse cx="301" cy="188" rx="23" ry="5" fill="#23232e"/><rect x="297" y="166" width="8" height="21" fill="#2e2e3c"/><g transform="rotate(3 301 140)"><rect x="258" y="111" width="86" height="60" rx="4" fill="#07070b"/><rect x="262" y="115" width="78" height="50" fill="#171029"/><path d="M268 124h30M268 132h54M274 140h40M274 148h26M268 156h46" stroke="#a78bfa" stroke-width="2.5"/></g></g>
+<g id="s-pc" hidden><ellipse cx="78" cy="189" rx="29" ry="5" fill="#0005"/><rect x="54" y="120" width="46" height="69" rx="4" fill="#13131b" stroke="#53536a"/><rect x="59" y="125" width="36" height="59" rx="2" fill="#1c1c2a"/><g class="rgb"><circle cx="77" cy="140" r="11" fill="none" stroke="#22d3ee" stroke-width="3"/><circle cx="77" cy="167" r="11" fill="none" stroke="#ff5fae" stroke-width="3"/></g></g>
+<g id="s-mic" hidden><ellipse cx="119" cy="192" rx="13" ry="4" fill="#2b2b38"/><path d="M119 191v-32l13-12" stroke="#9a9ab0" stroke-width="3" fill="none"/><rect x="126" y="134" width="14" height="25" rx="7" fill="#20202a" stroke="#b9b9cc" transform="rotate(38 133 146)"/><circle cx="119" cy="160" r="3" fill="#ff3d5a"/></g>
+<rect x="150" y="188" width="118" height="18" rx="4" fill="#171226" opacity=".85"/>
+<g id="s-kb" hidden><rect x="160" y="191" width="72" height="13" rx="3" fill="#eeeef8"/><path d="M164 195h64M164 200h64" stroke="#8b3dff" stroke-width="2.5" stroke-dasharray="4 2"/></g>
+<g id="s-mouse" hidden><rect x="244" y="190" width="13" height="15" rx="6" fill="#f6f6fc"/><path d="M250.5 191v6" stroke="#8b3dff" stroke-width="1.6"/></g>
+<g id="s-headset" hidden><ellipse cx="344" cy="198" rx="15" ry="4" fill="#2b2b38"/><path d="M344 197v-32" stroke="#9a9ab0" stroke-width="3"/><path d="M330 172a14 15 0 0 1 28 0" stroke="#e8e8f4" stroke-width="4" fill="none"/><rect x="325" y="168" width="10" height="17" rx="4" fill="#8b3dff"/><rect x="353" y="168" width="10" height="17" rx="4" fill="#8b3dff"/></g>
+<g id="s-chair" hidden><ellipse cx="86" cy="280" rx="36" ry="6" fill="#0007"/><path d="M62 280l24-8 24 8M86 272v-14" stroke="#555568" stroke-width="5" fill="none"/><rect x="54" y="246" width="66" height="14" rx="7" fill="#323248"/><rect x="58" y="188" width="50" height="66" rx="17" fill="#2a2a3f" stroke="#48486a"/><rect x="70" y="196" width="26" height="52" rx="9" fill="#8b3dff"/></g>
+</svg>
+<span id="bot" hidden></span>
+</button>
+<div class="card level"><div><span id="lname"></span><span id="lcount"></span></div><div class="bar"><i id="prog"></i></div></div>
+<p class="hint" data-t="hint"></p>
+</div>
+<div class="card panel">
+<div class="tabs" role="tablist"><button type="button" role="tab" data-tab="gear" data-t="gear"></button><button type="button" role="tab" data-tab="boost" data-t="boost"></button><button type="button" role="tab" data-tab="auto" data-t="auto"></button></div>
+<div class="list" id="gear"></div><div class="list" id="boost" hidden></div>
+<div id="auto" hidden><div class="list" id="autolist"></div><button type="button" class="sw" id="sw" hidden></button></div>
+<button type="button" id="reset" data-t="reset"></button>
+</div>
+</main></div>
+<div id="toast" role="status"></div>
+<script>
+(()=>{const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+let L='hu';try{L=localStorage.getItem('lang')||'hu'}catch(e){}
+const q=new URLSearchParams(location.search).get('lang');if(q)L=q;const li=L==='de'?1:L==='en'?2:0;document.documentElement.lang=['hu','de','en'][li];
+const T={bank:['Pénzed','Guthaben','Money'],perClick:['Kattintás','Pro Klick','Per click'],perSec:['Bevétel / mp','Pro Sekunde','Per second'],hint:['Kattints a szobára, hogy pénzt keress!','Klick auf das Zimmer und verdiene Geld!','Click the room to earn money!'],gear:['Setup','Setup','Setup'],boost:['Fejlesztés','Upgrades','Upgrades'],auto:['Automata','Automatik','Automation'],reset:['Újrakezdés','Neu anfangen','Start over'],sure:['Biztosan törlöd a haladást?','Fortschritt wirklich löschen?','Really delete your progress?'],win:['Elkészült az álom setup! 🎉','Dein Traum-Setup ist fertig! 🎉','Your dream setup is complete! 🎉'],own:['Megvan ✓','Gekauft ✓','Owned ✓'],max:['Max ✓','Max ✓','Max ✓'],click:['kattintás','Klick','click'],away:['Amíg nem voltál itt, kerestél:','Während du weg warst, verdient:','Earned while you were away:'],lvl:['szint','Stufe','level'],bought:['Megvetted:','Gekauft:','Bought:'],items:['tárgy','Teile','items'],bot:['Auto-klikker','Auto-Klicker','Auto clicker'],botd:['+1 automatikus kattintás / s','+1 automatischer Klick / s','+1 automatic click / s'],mgr:['Menedzser','Manager','Manager'],mgrd:['Magától megveszi a legolcsóbbat','Kauft selbst das Günstigste','Buys the cheapest thing for you'],on:['Menedzser: BE','Manager: AN','Manager: ON'],off:['Menedzser: KI','Manager: AUS','Manager: OFF']};
+$$('[data-t]').forEach(e=>e.textContent=T[e.dataset.t][li]);
+const LV=[['Kezdő sarok','Anfängerecke','Starter corner'],['Hobbi gamer','Hobby-Gamer','Hobby gamer'],['Komoly setup','Ernstes Setup','Serious setup'],['Streamer szoba','Streamer-Zimmer','Streamer room'],['Álom setup','Traum-Setup','Dream setup']];
+/* id, nev, ar, +kattintas, +masodperc, kivagas az ikonhoz */
+const G=[['mouse',['Gamer egér','Gaming-Maus','Gaming mouse'],25,1,0,'240 186 22 23'],['kb',['Mechanikus billentyűzet','Mechanische Tastatur','Mechanical keyboard'],100,3,0,'156 178 80 40'],['headset',['Headset','Headset','Headset'],300,0,3,'320 152 48 52'],['chair',['Gamer szék','Gaming-Stuhl','Gaming chair'],800,0,8,'46 184 82 100'],['mon1',['300 Hz monitor','300-Hz-Monitor','300 Hz monitor'],2000,12,0,'138 96 118 98'],['pc',['Gamer PC','Gaming-PC','Gaming PC'],5000,0,35,'49 116 57 78'],['mon2',['144 Hz második monitor','144-Hz-Zweitmonitor','144 Hz second monitor'],11000,40,0,'254 106 94 88'],['leds',['LED csíkok','LED-Streifen','LED strips'],18000,0,80,'0 0 400 225'],['mic',['Stream mikrofon','Stream-Mikrofon','Stream mic'],55000,0,300,'102 126 50 70'],['neon',['VODE neonfelirat','VODE-Neonschild','VODE neon sign'],120000,100,600,'120 24 176 56']];
+/* id, nev, alapar, szorzo, max, ikon, leiras */
+const B=[['aim',['Aim edzés','Aim-Training','Aim practice'],50,1.4,999,'🎯',()=>'+1 € / '+T.click[li],'boost'],['view',['Stream néző','Stream-Zuschauer','Stream viewer'],40,1.18,999,'👀',()=>'+1 € / s','boost'],['bot',T.bot,500,2.1,10,'🤖',()=>T.botd[li],'autolist']];
+const MGR=15000,KEY='vode_setup';
+const fresh=()=>({m:0,own:[],b:{aim:0,view:0,bot:0},mgr:false,on:true,t:Date.now()});
+let st=fresh();try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.own))st={...st,...s,b:{...st.b,...s.b}}}catch(e){}
+st.own=st.own.filter(id=>G.some(g=>g[0]===id));
+const sum=i=>G.reduce((a,g)=>a+(st.own.includes(g[0])?g[i]:0),0);
+const perClick=()=>1+sum(3)+st.b.aim, passive=()=>sum(4)+st.b.view, perSec=()=>passive()+st.b.bot*perClick();
+const cost=b=>Math.round(b[2]*b[3]**st.b[b[0]]);
+const fmt=n=>{n=Math.floor(n);return n<1e6?n.toLocaleString(['hu-HU','de-DE','en-US'][li]):(n/1e6).toLocaleString(['hu-HU','de-DE','en-US'][li],{maximumFractionDigits:2})+' M'};
+const save=()=>{st.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
+const rows={};
+const row=(box,id,icon,buy)=>{const b=document.createElement('button');b.type='button';b.className='item';b.dataset.id=id;b.innerHTML='<span class="ico">'+icon+'</span><span><span class="nm"></span><br><span class="ds"></span></span><span class="pr"></span>';b.onclick=buy;$('#'+box).append(b);rows[id]={b,n:b.querySelector('.nm'),s:b.querySelector('.ds'),p:b.querySelector('.pr')}};
+const buyGear=g=>{if(st.own.includes(g[0])||st.m<g[2])return;st.m-=g[2];st.own.push(g[0]);toast(st.own.length===G.length?T.win[li]:T.bought[li]+' '+g[1][li]);save();draw()};
+const buyUp=x=>{const c=cost(x);if(st.m<c||st.b[x[0]]>=x[4])return;st.m-=c;st.b[x[0]]++;save();draw()};
+G.forEach(g=>row('gear',g[0],'<svg viewBox="'+g[5]+'"><use href="#s-'+g[0]+'i"/></svg>',()=>buyGear(g)));
+/* ikonok: a jelenet elemeinek masolata, hogy a rejtett eredeti mellett is latszodjon */
+const defs=$('.sc defs');G.forEach(g=>{const c=$('#s-'+g[0]).cloneNode(true);c.id='s-'+g[0]+'i';c.removeAttribute('hidden');defs.append(c)});
+B.forEach(x=>row(x[7],x[0],x[5],()=>buyUp(x)));
+row('autolist','mgr','🧑‍💼',()=>{if(st.mgr||st.m<MGR)return;st.m-=MGR;st.mgr=true;st.on=true;toast(T.bought[li]+' '+T.mgr[li]);save();draw()});
+$('#sw').onclick=()=>{st.on=!st.on;save();draw()};
+const fill=(r,c,done)=>{r.b.style.setProperty('--f',done?'0%':Math.min(100,st.m/c*100)+'%');r.b.disabled=done||st.m<c};
+let tab='gear';
+const show=t=>{tab=t;$$('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));['gear','boost','auto'].forEach(i=>$('#'+i).hidden=i!==t);draw()};
+$$('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+function draw(){$('#money').textContent=fmt(st.m);$('#pc').textContent=fmt(perClick());$('#ps').textContent=fmt(perSec());
+ G.forEach(g=>{const r=rows[g[0]],o=st.own.includes(g[0]);r.n.textContent=g[1][li];r.s.textContent=[g[3]?'+'+g[3]+' € / '+T.click[li]:'',g[4]?'+'+g[4]+' € / s':''].filter(Boolean).join(' · ');r.p.textContent=o?T.own[li]:fmt(g[2])+' €';fill(r,g[2],o);r.b.classList.toggle('own',o);const el=$('#s-'+g[0]);if(el.hasAttribute('hidden')===o)el.toggleAttribute('hidden',!o)});
+ B.forEach(x=>{const r=rows[x[0]],c=cost(x),m=st.b[x[0]]>=x[4];r.n.textContent=x[1][li]+' · '+st.b[x[0]]+'. '+T.lvl[li];r.s.textContent=x[6]();r.p.textContent=m?T.max[li]:fmt(c)+' €';fill(r,c,m);r.b.classList.toggle('own',m)});
+ const r=rows.mgr;r.n.textContent=T.mgr[li];r.s.textContent=T.mgrd[li];r.p.textContent=st.mgr?T.own[li]:fmt(MGR)+' €';fill(r,MGR,st.mgr);r.b.classList.toggle('own',st.mgr);
+ $('#sw').hidden=!st.mgr;$('#sw').textContent=T[st.on?'on':'off'][li];$('#sw').setAttribute('aria-pressed',st.on);
+ const lap=$('#s-laptop'),h=st.own.includes('mon1');if(lap.hasAttribute('hidden')!==h)lap.toggleAttribute('hidden',h);
+ $('#bot').hidden=!st.b.bot;$('#bot').textContent='🤖 '+st.b.bot+' / s';
+ $('#lname').textContent=LV[Math.min(4,st.own.length===G.length?4:Math.floor(st.own.length/3))][li];$('#lcount').textContent=st.own.length+' / '+G.length+' '+T.items[li];$('#prog').style.width=st.own.length/G.length*100+'%';
+ const can={gear:G.some(g=>!st.own.includes(g[0])&&st.m>=g[2]),boost:B.slice(0,2).some(x=>st.m>=cost(x)),auto:(st.b.bot<10&&st.m>=cost(B[2]))||(!st.mgr&&st.m>=MGR)};
+ $$('[data-tab]').forEach(b=>b.classList.toggle('dot',can[b.dataset.tab]&&b.dataset.tab!==tab))}
+const fx=(cls,x,y,txt)=>{const p=document.createElement('span');p.className=cls;if(txt)p.textContent=txt;p.style.left=x+'px';p.style.top=y+'px';$('#room').append(p);setTimeout(()=>p.remove(),900)};
+$('#room').onclick=e=>{const r=$('#room').getBoundingClientRect(),v=perClick(),x=e.clientX?e.clientX-r.left:r.width/2,y=e.clientY?e.clientY-r.top:r.height/2;st.m+=v;fx('ring',x,y);fx('pop',x-14,y-30,'+'+fmt(v)+' €');draw()};
+/* menedzser: a legolcsobb elerheto dolgot veszi meg */
+setInterval(()=>{if(!st.mgr||!st.on)return;const c=[...G.filter(g=>!st.own.includes(g[0])).map(g=>[g[2],()=>buyGear(g)]),...B.filter(x=>st.b[x[0]]<x[4]).map(x=>[cost(x),()=>buyUp(x)])].sort((a,b)=>a[0]-b[0])[0];if(c&&st.m>=c[0])c[1]()},700);
+/* az auto-klikker lathato kattintasai */
+setInterval(()=>{if(!st.b.bot||document.hidden)return;const r=$('#room').getBoundingClientRect();fx('ring',r.width*(.4+Math.random()*.22),r.height*(.66+Math.random()*.06))},1000);
+/* tavollet alatt: legfeljebb 2 ora */
+const away=Math.min(7200,Math.max(0,(Date.now()-st.t)/1000))*perSec();
+let last=Date.now();setInterval(()=>{const n=Date.now();st.m+=perSec()*Math.min(7200,(n-last)/1000);last=n;draw()},200);
+setInterval(save,3000);addEventListener('pagehide',save);
+$('#reset').onclick=()=>{if(!confirm(T.sure[li]))return;st=fresh();save();draw()};
+show('gear');if(away>=1){st.m+=away;draw();toast(T.away[li]+' '+fmt(away)+' €')}})();
+</script></body></html>

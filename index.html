@@ -204,6 +204,16 @@ canvas{view-transition-name:snow}
 @media(min-width:960px){#live{justify-content:flex-start}}
 #proj img.pi{width:240px;height:auto;aspect-ratio:16/9;object-fit:cover;padding:0;border-radius:12px;background:none}
 @media(max-width:600px){#proj img.pi{width:100%}#proj #cd{width:100%}}
+/* play gomb */
+#proj #cd.live{border:0;padding:0}
+#cd.live small{display:none}
+#cd a.play,[data-theme=light] #cd a.play{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;min-width:170px;padding:16px 34px;border-radius:99px;background:linear-gradient(135deg,#ff5fae,#8b3dff);color:#fff;font:700 24px/1 'Chakra Petch',sans-serif;letter-spacing:.18em;text-decoration:none;box-shadow:0 10px 30px -8px #b44dff,inset 0 1px 0 #ffffff66;transition:transform .2s,box-shadow .2s;animation:pulse 2.2s ease-out infinite}
+#cd a.play svg{width:24px;height:24px;fill:#fff}
+#cd a.play:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff66,transparent);transform:skewX(-20deg);animation:shine 3s ease-in-out infinite}
+#cd a.play:hover,#cd a.play:focus-visible{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 40px -8px #ff5fae,inset 0 1px 0 #ffffff66}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes pulse{0%{outline:2px solid #c86bffcc;outline-offset:0}70%,100%{outline:2px solid #c86bff00;outline-offset:10px}}
+@media(prefers-reduced-motion:reduce){#cd a.play,#cd a.play:after{animation:none}}
 </style>
 <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 </head>
@@ -439,7 +449,7 @@ const RELEASE=Date.parse('2026-12-26T22:15:00+01:00'), GAME_URL='https://www.rob
 const two=n=>String(n).padStart(2,'0');let timer;
 const tick=()=>{const t=Math.max(0,Math.ceil((RELEASE-Date.now())/1000));
  if(!t){clearInterval(timer);label.textContent='Cat Coffee Tycoon';
-  if(GAME_URL){const a=document.createElement('a');a.href=GAME_URL;a.target='_blank';a.rel='noopener';a.textContent='Játssz vele ▶';val.replaceChildren(a)}else val.textContent='Megjelent! 🎉';return}
+  if(GAME_URL){const a=document.createElement('a');a.href=GAME_URL;a.target='_blank';a.rel='noopener';a.className='play';a.setAttribute('aria-label','Play – Cat Coffee Tycoon');a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><span>PLAY</span>';document.getElementById('cd').classList.add('live');val.replaceChildren(a)}else val.textContent='Megjelent! 🎉';return}
  const d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60);
  val.textContent=(d?d+' nap ':'')+two(h)+':'+two(m)+':'+two(t%60)};
 tick();timer=setInterval(tick,1000);

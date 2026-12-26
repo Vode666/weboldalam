@@ -18,8 +18,17 @@ jobs:
 
       - name: Steam allapot lekerese
         run: |
-          state=$(curl -fsSL 'https://steamcommunity.com/id/hodito/?xml=1' | grep -oPm1 '(?<=<onlineState>)(online|offline|in-game)(?=</onlineState>)')
-          echo "{\"state\":\"$state\"}" > status.json
+          curl -fsSL 'https://steamcommunity.com/id/hodito/?xml=1' -o /tmp/steam.xml
+          python3 - <<'PY'
+          import json, xml.etree.ElementTree as ET
+          root = ET.parse('/tmp/steam.xml').getroot()
+          state = root.findtext('onlineState')
+          if state not in ('online', 'offline', 'in-game'):
+              raise SystemExit('Nincs onlineState a valaszban')
+          game = (root.findtext('inGameInfo/gameName') or '').strip() if state == 'in-game' else ''
+          with open('status.json', 'w', encoding='utf-8') as out:
+              json.dump({'state': state, 'game': game}, out, ensure_ascii=False)
+          PY
 
       - name: Mentes, ha valtozott
         run: |

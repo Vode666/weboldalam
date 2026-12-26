@@ -274,11 +274,14 @@ const kind=(c,day)=>c>=95?['storm','Vihar']:(c>=71&&c<=77)||c===85||c===86?['sno
 const temp=(t,n)=>{const el=G('clkw').querySelector('b');el.innerHTML=word(t,'#f9c4e4');G('clkw').setAttribute('aria-label',t+' '+(n||''))};
 temp('–°C');
 const icon=k=>{const [col,map]=I[k],pts=[];map.split(' ').forEach((r,y)=>[...r].forEach((v,x)=>{if(v==='1')pts.push([x,y,col])}));G('clki').innerHTML=pix(pts,9,9)};
-const hr=+parts({hour:'2-digit',hourCycle:'h23'},new Date()).slice(0,2);icon(hr>=8&&hr<17?'sun':'moon');
+/* nap 07:00-17:00, egyebkent hold */
+let wx='';
+const dayIcon=()=>{const h=+parts({hour:'2-digit',hourCycle:'h23'},new Date()).slice(0,2);icon(wx||(h>=7&&h<17?'sun':'moon'))};
+dayIcon();setInterval(dayIcon,15000);
 const load=async()=>{if(document.hidden)return;try{
  const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=50.83&longitude=12.92&current=temperature_2m,weather_code,is_day');if(!r.ok)return;
  const c=(await r.json()).current,[k,name]=kind(c.weather_code,c.is_day);
- icon(k);temp(Math.round(c.temperature_2m)+'°C',name);
+ wx=['rain','snow','storm','fog'].includes(k)?k:'';dayIcon();temp(Math.round(c.temperature_2m)+'°C',name);
 }catch(e){}};
 load();setInterval(load,600000);
 document.addEventListener('visibilitychange',load);
@@ -287,8 +290,8 @@ document.addEventListener('visibilitychange',load);
 <script>
 (()=>{const hello=document.getElementById('hello');
 const hour=()=>+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',hour:'2-digit',hourCycle:'h23'}).format(new Date()).slice(0,2);
-const greet=()=>{const h=hour();hello.textContent=h<5?'Jó éjt 🌙':h<10?'Jó reggelt ☕':h<18?'Szép napot ✨':h<22?'Jó estét 🌆':'Jó éjt 🌙'};
-greet();setInterval(greet,60000);
+const greet=()=>{const h=hour();hello.textContent=h<5?'Jó éjt 🌙':h<10?'Jó reggelt ☕':h<17?'Szép napot ✨':h<22?'Szép estét 🌆':'Jó éjt 🌙'};
+greet();setInterval(greet,15000);
 
 const C={o:'#f4a24c',d:'#c9712a',k:'#1b1020',p:'#ff7fb0',w:'#fff3e0'};
 const top=['..........o...o.','o.........oo.oo.','o.........ooooo.','.o........okoko.','.o.oooooooowpww.','..oodoodoooowo..','..oodoodoooooo..','..oooooooooo....'];

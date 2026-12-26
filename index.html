@@ -144,7 +144,48 @@ nav a:hover,nav a:focus-visible,nav button:hover,nav button:focus-visible{transf
 h1{position:relative}
 .top .hat{animation:hatg 3s infinite steps(1)}
 @keyframes hatg{92%{margin-left:-.09em}95%{margin-left:0}}
+#con{align-items:flex-start}
+#con button{height:40px;min-width:44px;display:grid;place-items:center}
+#con #lbtn,#con #thm{opacity:1;padding:0}
+#lang{position:relative}
+#lmenu{position:absolute;top:46px;left:0;display:grid;gap:4px;padding:4px;background:#120c20;border:1px solid var(--a);border-radius:10px}
+#lmenu[hidden],#lmenu button[hidden]{display:none!important}
+#con #lmenu button{border:0;opacity:1;padding:0;min-width:34px;height:30px;background:none}
+#lmenu button:hover{background:#ffffff1f!important}
+/* vilagos tema */
+:root[data-theme=light]{--t:#241a45;--a:#7b2ff7;--b:#0a7f99}
+[data-theme=light] body{background:radial-gradient(ellipse at 50% 0,#e6d9ff,#f7f5ff 65%) fixed #f7f5ff}
+[data-theme=light] body.rage{background:radial-gradient(ellipse at 50% 0,#ffc9d3,#fff3f4 65%) fixed #fff3f4}
+[data-theme=light] h1{color:#241a45}
+[data-theme=light] #hello{color:#b0197a}
+[data-theme=light] #clkt rect[fill="#eefaff"]{fill:#2a1a5e}
+[data-theme=light] #clkt svg{filter:drop-shadow(0 0 6px #9fd0ff)}
+[data-theme=light] #clkd rect[fill="#0b0614"],[data-theme=light] #clkw b rect[fill="#0b0614"]{fill:#fff}
+[data-theme=light] #clkd rect:not([fill="#0b0614"]),[data-theme=light] #clkw b rect:not([fill="#0b0614"]){fill:#b0197a}
+[data-theme=light] nav a[aria-label^="X "]{--c:#111111!important}
+[data-theme=light] #about,[data-theme=light] #live,[data-theme=light] #proj,[data-theme=light] #bday,[data-theme=light] .box{background:#fff;border-color:#7b2ff733;box-shadow:0 12px 36px -20px #3b1d7a66}
+[data-theme=light] #live.on{border-color:#ff2e55}
+[data-theme=light] #about p:not(.meta),[data-theme=light] #cakemsg{color:#3d3360}
+[data-theme=light] #about strong,[data-theme=light] #now b,[data-theme=light] #cd b,[data-theme=light] #wish{color:#1b1040}
+[data-theme=light] #about .meta{color:#0a7f99}
+[data-theme=light] #lst,[data-theme=light] #fc,[data-theme=light] #proj p,[data-theme=light] #cd small,[data-theme=light] .hint,[data-theme=light] .box small,[data-theme=light] .fn,[data-theme=light] .fc{color:#655a8c}
+[data-theme=light] #cd a{color:#b0197a}
+[data-theme=light] .per,[data-theme=light] .pi{background:#f3efff;border-color:#7b2ff722}
+[data-theme=light] .per svg{filter:none}
+[data-theme=light] .per:nth-child(2){--c:#b78600!important}
+[data-theme=light] .per:nth-child(3){--c:#12995a!important}
+[data-theme=light] #sx{color:#241a45;background:#f3efff;border-color:#7b2ff733}
+[data-theme=light] #setup{background:#e9e2ffcc}
+[data-theme=light] #ft{background:#ece6ffcc;border-color:#7b2ff733}
+[data-theme=light] #love{background:#fff;border-color:#7b2ff744}
+[data-theme=light] #con input,[data-theme=light] #con>button,[data-theme=light] #lbtn,[data-theme=light] #lmenu{background:#fff!important}
+[data-theme=light] .love{color:#b0197a}
+@property --rr{syntax:"<length>";inherits:false;initial-value:0px}
+[data-reveal]::view-transition-old(root),[data-reveal]::view-transition-new(root){animation:none;mix-blend-mode:normal}
+[data-reveal]::view-transition-new(root){-webkit-mask-image:radial-gradient(circle at var(--rx) var(--ry),#000 calc(var(--rr) - 48px),transparent var(--rr));mask-image:radial-gradient(circle at var(--rx) var(--ry),#000 calc(var(--rr) - 48px),transparent var(--rr))}
+.fading body,.fading body *{transition:background-color .7s,color .7s,border-color .7s,fill .7s!important}
 </style>
+<script>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
 </head>
 <body>
 <canvas></canvas>
@@ -175,7 +216,7 @@ h1{position:relative}
 </main>
 <footer id="ft"><button type="button" id="pet" aria-label="Simogasd meg a cicát"></button><p class="fn">VODE</p><p class="fc">© 2026 Vode. Stay cozy 🐱</p></footer>
 <div id="setup" hidden role="dialog" aria-modal="true" aria-label="Setup"><div class="box"><h2>SETUP</h2><p class="hint">Kattints egy eszközre a termékoldalhoz ↗</p><button type="button" id="sx" aria-label="Bezárás">✕</button><div class="mons"><a class="mon" href="https://www.samsung.com/de/monitors/gaming/odyssey-g4-g40h-27-inch-300hz-fhd-ls27hg402euxen/" target="_blank" rel="noopener" aria-label="Samsung Odyssey G40H – termékoldal" style="--c:#22e4ff"><div class="scr"><strong>300</strong><span>Hz</span></div><i class="foot"></i><small>Monitor</small><b>Samsung Odyssey G40H</b></a><a class="mon" href="https://aoc.com/uk/monitors/24b36x" target="_blank" rel="noopener" aria-label="AOC 24B36X – termékoldal" style="--c:#a970ff"><div class="scr"><strong>144</strong><span>Hz</span></div><i class="foot"></i><small>Monitor</small><b>AOC 24B36X</b></a></div><div class="pers"><a class="per" href="https://wooting.io/wooting-60he" target="_blank" rel="noopener" aria-label="Wooting 60HE+ – termékoldal" style="--c:#ff5fae"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="4" y="11" width="56" height="26" rx="4"/><path d="M11 18h2M19 18h2M27 18h2M35 18h2M43 18h2M51 18h2M13 24h2M21 24h2M29 24h2M37 24h2M45 24h2M11 31h3M20 31h24M50 31h3"/></svg><div><small>Billentyűzet</small><b>Wooting 60HE+</b></div></a><a class="per" href="https://www.logitechg.com/en-us/products/gaming-mice/pro-x-superlight-wireless-mouse.html" target="_blank" rel="noopener" aria-label="Logitech Pro X Superlight – termékoldal" style="--c:#ffd23f"><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="20" y="4" width="24" height="40" rx="12"/><path d="M20 19h24M32 4v15M32 9v5"/></svg><div><small>Egér</small><b>Logitech Pro X Superlight</b></div></a><a class="per" href="https://www.logitechg.com/en-eu/products/gaming-audio/pro-x-2-wireless-headset.981-001275.html" target="_blank" rel="noopener" aria-label="Logitech Pro X 2 – termékoldal" style="--c:#5dffa0"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M14 30v-6a18 18 0 0 1 36 0v6"/><rect x="10" y="26" width="10" height="16" rx="4"/><rect x="44" y="26" width="10" height="16" rx="4"/></svg><div><small>Headset</small><b>Logitech Pro X 2</b></div></a></div></div></div>
-<form id="con" autocomplete="off"><input id="cmd" hidden placeholder="" aria-label="Parancs" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" id="cbtn" aria-label="Parancssor">&gt;_</button></form>
+<form id="con" autocomplete="off"><input id="cmd" hidden placeholder="" aria-label="Parancs" autocapitalize="off" spellcheck="false" enterkeyhint="go"><div id="lang"><button type="button" id="lbtn" aria-label="Nyelv" aria-expanded="false"><svg viewBox="0 0 30 20" width="24" height="16" aria-hidden="true"><path fill="#ce2939" d="M0 0h30v7H0z"/><path fill="#fff" d="M0 7h30v6H0z"/><path fill="#477050" d="M0 13h30v7H0z"/></svg></button><div id="lmenu" hidden><button type="button" data-lang="hu" aria-label="Magyar" title="Magyar"><svg viewBox="0 0 30 20" width="24" height="16" aria-hidden="true"><path fill="#ce2939" d="M0 0h30v7H0z"/><path fill="#fff" d="M0 7h30v6H0z"/><path fill="#477050" d="M0 13h30v7H0z"/></svg></button><button type="button" data-lang="de" aria-label="Deutsch" title="Deutsch"><svg viewBox="0 0 30 20" width="24" height="16" aria-hidden="true"><path fill="#000" d="M0 0h30v7H0z"/><path fill="#d00" d="M0 7h30v6H0z"/><path fill="#ffce00" d="M0 13h30v7H0z"/></svg></button><button type="button" data-lang="en" aria-label="English" title="English"><svg viewBox="0 0 30 20" width="24" height="16" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M30 0L0 20"/><path stroke="#c8102e" stroke-width="1.6" d="M0 0l30 20M30 0L0 20"/><path stroke="#fff" stroke-width="6" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="3.6" d="M15 0v20M0 10h30"/></svg></button></div></div><button type="button" id="thm" aria-label="Téma váltása">☀️</button><button type="button" id="cbtn" aria-label="Parancssor">&gt;_</button></form>
 <script>
 /* Szezonalis disz: karacsony, husvet, Halloween. Kiprobalas: ?season=xmas | newyear | valentine | easter | halloween | birthday | none */
 (()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
@@ -217,7 +258,7 @@ function draw(t){
   p.x+=Math.sin(t/900+p.v*9)*.4;
   x.save();const z=window.SEASON;
   if(z==='birthday'){x.fillStyle=['#ff5fae','#ffd23f','#22e4ff','#5dffa0','#a970ff'][P.indexOf(p)%5];x.translate(p.x,p.y);x.rotate(t/400+p.v*20);x.fillRect(-4,-2,5+p.v*4,4);}else
-  if(z==='xmas'||z==='newyear'){x.fillStyle='#fff';x.globalAlpha=.3+p.v*.4;x.font=(8+p.v*12)+'px serif';x.fillText('\u2744\uFE0E',p.x,p.y)}
+  if(z==='xmas'||z==='newyear'){x.fillStyle=document.documentElement.dataset.theme==='light'?'#5b8fe0':'#fff';x.globalAlpha=.3+p.v*.4;x.font=(8+p.v*12)+'px serif';x.fillText('\u2744\uFE0E',p.x,p.y)}
   else if((z==='halloween'||z==='easter'||z==='valentine')&&p.v>1){const e={halloween:['👻','🎃','👻'],easter:['🥚','🌸','🥚'],valentine:['❤️','💕','💗']}[z];x.fillStyle='#fff';x.globalAlpha=.75;x.font=(10+p.v*12)+'px serif';x.fillText(e[Math.floor(p.v*30)%3],p.x,p.y)}
   else x.fillRect(p.x,p.y,2,2);
   x.restore();
@@ -416,6 +457,69 @@ if(new URLSearchParams(location.search).get('now')==='demo'){show({listening_to_
 if(!DISCORD_ID)return;
 const load=async()=>{if(document.hidden)return;try{const r=await fetch('https://api.lanyard.rest/v1/users/'+DISCORD_ID,{cache:'no-store'});const j=r.ok&&await r.json();show(j&&j.success?j.data:null)}catch(e){show(null)}};
 load();setInterval(load,15000);document.addEventListener('visibilitychange',load);
+})();
+</script>
+<script>
+/* Vilagos/sotet tema es forditas (HU az alap; DE, EN) */
+(()=>{const R=document.documentElement,$=q=>document.querySelector(q);
+const thm=$('#thm'),icon=()=>thm.textContent=R.dataset.theme==='light'?'🌙':'☀️';
+icon();/* lagy atmenet; regi bongeszonel a szinek CSS-sel usznak at */
+let fadeT;
+const fade=f=>{if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ /* az uj tema a gombbol tagulo korben jelenik meg */
+ const b=thm.getBoundingClientRect(),cx=b.x+b.width/2,cy=b.y+b.height/2,max=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy))+48;
+ R.style.setProperty('--rx',cx+'px');R.style.setProperty('--ry',cy+'px');R.dataset.reveal='';
+ const v=document.startViewTransition(f);
+ v.ready.then(()=>R.animate({'--rr':['0px',max+'px']},{duration:900,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)',fill:'forwards'}),()=>{});
+ v.finished.finally(()=>delete R.dataset.reveal);return}R.classList.add('fading');clearTimeout(fadeT);f();fadeT=setTimeout(()=>R.classList.remove('fading'),700)};
+const swap=()=>{if(R.dataset.theme==='light')delete R.dataset.theme;else R.dataset.theme='light';icon();try{localStorage.setItem('theme',R.dataset.theme||'dark')}catch(e){}};
+thm.onclick=()=>fade(swap);
+const D={ /* magyar: [nemet, angol] */
+'Jó éjt 🌙':['Gute Nacht 🌙','Good night 🌙'],'Jó reggelt ☕':['Guten Morgen ☕','Good morning ☕'],'Szép napot ✨':['Schönen Tag ✨','Have a nice day ✨'],'Szép estét 🌆':['Schönen Abend 🌆','Good evening 🌆'],
+'Ma van a szülinapom! 🎂':['Heute ist mein Geburtstag! 🎂',"It's my birthday today! 🎂"],
+'Rólam':['Über mich','About me'],'📍 Chemnitz, Németország':['📍 Chemnitz, Deutschland','📍 Chemnitz, Germany'],'Vode profilképe':['Profilbild von Vode',"Vode's profile picture"],
+'ÉLŐ most a Twitch-en':['Jetzt LIVE auf Twitch','LIVE on Twitch now'],'követő a Twitch-en':['Follower auf Twitch','followers on Twitch'],
+'PROJEKT':['PROJEKT','PROJECT'],'Saját cicás kávézó Robloxon.':['Mein eigenes Katzencafé auf Roblox.','My own cat café on Roblox.'],'Megjelenésig':['Release in','Release in'],'Játssz vele ▶':['Jetzt spielen ▶','Play now ▶'],'Megjelent! 🎉':['Jetzt erschienen! 🎉','Out now! 🎉'],
+'Kedvenc zenéim':['Meine Lieblingsmusik','My favourite music'],'Spotify lejátszó':['Spotify-Player','Spotify player'],
+'Kattints egy eszközre a termékoldalhoz ↗':['Klick auf ein Gerät für die Produktseite ↗','Click a device to open its product page ↗'],'Billentyűzet':['Tastatur','Keyboard'],'Egér':['Maus','Mouse'],'Bezárás':['Schließen','Close'],
+'Boldog szülinapot, Vode!':['Alles Gute zum Geburtstag, Vode!','Happy birthday, Vode!'],'Kattints a tortára, és fújd el a gyertyákat!':['Klick auf die Torte und puste die Kerzen aus!','Click the cake to blow out the candles!'],'Köszi, hogy elfújtad! 🥳':['Danke fürs Auspusten! 🥳','Thanks for blowing them out! 🥳'],'🎉 Boldog szülinapot kívánok':['🎉 Alles Gute wünschen','🎉 Wish happy birthday'],'Gyertyák elfújása':['Kerzen auspusten','Blow out the candles'],
+'Szívet küldök':['Herz senden','Send a heart'],'Simogasd meg a cicát':['Streichle die Katze','Pet the cat'],'Parancs':['Befehl','Command'],'Parancssor':['Befehlszeile','Command line'],'ismeretlen parancs':['unbekannter Befehl','unknown command'],
+'Óra, dátum és időjárás':['Uhr, Datum und Wetter','Clock, date and weather'],'Időjárásadat: Open-Meteo.com':['Wetterdaten: Open-Meteo.com','Weather data: Open-Meteo.com'],'Nyelv':['Sprache','Language'],'Téma váltása':['Design wechseln','Switch theme'],'miau ❤️':['miau ❤️','meow ❤️'],'miau 🐾':['miau 🐾','meow 🐾']};
+const A={de:[
+'Seit meiner Kindheit träume ich davon, eines Tages Spiele und Websites zu entwickeln. <strong>Jetzt habe ich endlich losgelegt.</strong>',
+'Als Entwickler stehe ich noch am Anfang: Ich lerne nebenbei, experimentiere und baue Schritt für Schritt meine eigenen Projekte. Diese Seite ist eines davon, das Roblox-Spiel <strong>Cat Coffee Tycoon</strong> das andere.',
+'Ich bin mit FPS-Spielen aufgewachsen und spiele sie <strong>seit 2013</strong>. In CS:GO und CS2 habe ich zusammen <strong>10.000 Stunden</strong> gespielt, <strong>seit 2020</strong> spiele ich Valorant, wo ich den Rang <strong>Immortal 1</strong> erreicht habe und zu den <strong>Top 9400</strong> in Europa gehörte.',
+'Seit Kurzem bin ich auch in der Welt von Roblox unterwegs: Dort spiele ich nicht nur, sondern entwickle auch.',
+'Wenn du neugierig bist, wie weit ich komme, bleib dabei!'],
+en:[
+"I've dreamed of making games and websites since I was a kid. <strong>Now I've finally started.</strong>",
+"I'm still at the beginning as a developer: I learn as I go, experiment, and build my own projects step by step. This site is one of them, the Roblox game <strong>Cat Coffee Tycoon</strong> is the other.",
+"I grew up on FPS games and have been playing them <strong>since 2013</strong>. I've put <strong>10,000 hours</strong> into CS:GO and CS2 combined, and <strong>since 2020</strong> I've been playing Valorant, where I reached <strong>Immortal 1</strong> and made it into the <strong>top 9400</strong> in Europe.",
+"I recently jumped into the world of Roblox too: I don't just play there, I also develop.",
+"If you're curious how far I'll get, stick around!"]};
+const ps=[...document.querySelectorAll('#about>div>p:not(.meta)')];A.hu=ps.map(p=>p.innerHTML);
+let L='hu';
+const tr=v=>{if(L==='hu')return v;const k=v.trim(),i=L==='de'?0:1;
+ if(D[k])return v.replace(k,()=>D[k][i]);
+ if(k.endsWith('– termékoldal'))return v.replace('termékoldal',['Produktseite','product page'][i]);
+ return v.replace(/^(\d+) nap /,(m,n)=>n+[' Tage ',' days '][i])};
+const ATT=['aria-label','title','alt','placeholder'];
+const put=(o,key,cur,set)=>{const m=o['_i'+key]||(o['_i'+key]={});if(m.out!==cur)m.hu=cur;m.out=tr(m.hu);if(m.out!==cur)set(m.out)};
+const node=n=>{if(n.nodeType===3){const p=n.parentNode;if(p&&!p.closest('script,style,#now'))put(n,'t',n.nodeValue,v=>n.nodeValue=v)}
+ else if(n.nodeType===1){ATT.forEach(a=>n.hasAttribute(a)&&put(n,a,n.getAttribute(a),v=>n.setAttribute(a,v)));n.childNodes.forEach(node)}};
+new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='childList')m.addedNodes.forEach(node);else node(m.target)}))
+ .observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATT});
+const lbtn=$('#lbtn'),menu=$('#lmenu'),opt=[...menu.children];
+const open=v=>{menu.hidden=!v;lbtn.setAttribute('aria-expanded',v)};
+const set=l=>{L=A[l]?l:'hu';R.lang=L;ps.forEach((p,i)=>p.innerHTML=A[L][i]);
+ opt.forEach(b=>{b.hidden=b.dataset.lang===L;if(b.hidden)lbtn.innerHTML=b.innerHTML});node(document.body);
+ try{localStorage.setItem('lang',L)}catch(e){}};
+lbtn.onclick=()=>open(menu.hidden);
+opt.forEach(b=>b.onclick=()=>{set(b.dataset.lang);open(false)});
+addEventListener('click',e=>{if(!e.target.closest('#lang'))open(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+let l=new URLSearchParams(location.search).get('lang');if(!l)try{l=localStorage.getItem('lang')}catch(e){}
+set(l||'hu');
 })();
 </script>
 </body>

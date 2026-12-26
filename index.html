@@ -105,6 +105,10 @@ button{cursor:pointer}
 #cd{text-align:center;border:1px solid var(--a);border-radius:14px;padding:8px 16px;min-width:170px}
 #cd small{display:block;letter-spacing:.1em;font-size:12px;color:#b9aedb}#cd b{font:700 32px 'Roboto Condensed',Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.06em;color:#fff}
 #cd a{color:#f9c4e4}
+.head>div:nth-child(2){flex:1;min-width:120px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(14px,6vw,56px)}
+nav a,nav button{display:grid;place-items:center;padding:8px;background:none;border:0;border-radius:0;backdrop-filter:none;transition:.2s}
+nav a:hover,nav a:focus-visible,nav button:hover,nav button:focus-visible{transform:translateY(-4px) scale(1.2);box-shadow:none;filter:drop-shadow(0 0 10px var(--c));outline:0}
 </style>
 </head>
 <body>
@@ -241,7 +245,7 @@ const load=async()=>{if(document.hidden)return;try{
  const r=await fetch('status.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
  const {state,game}=await r.json();
  el.classList.toggle('on',state==='online'||state==='in-game');
- el.textContent=state==='in-game'&&game?'● Most ezzel játszom: '+game:'● '+({online:'Online','in-game':'Játékban',offline:'Offline'}[state]||'Steam profil');
+ el.textContent=state==='in-game'&&game?'● Játszom: '+game:'● '+({online:'Online','in-game':'Játékban',offline:'Offline'}[state]||'Steam profil');
 }catch(e){}};
 load();setInterval(load,60000);
 document.addEventListener('visibilitychange',load);
